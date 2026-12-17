@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an integer array  **arr[]**  and an integer  **k**, find and return the kth smallest element in the given array.
+Given an integer array **arr[]** and an integer  **k**, find and return the kth smallest element in the given array.
 
  **Examples :** 
 
@@ -12,9 +12,7 @@ Given an integer array  **arr[]**  and an integer  **k**, find and return the k
 Input: arr[] = [10, 5, 4, 3, 48, 6, 2, 33, 53, 10], k = 4
 Output: 5
 Explanation: 4th smallest element in the given array is 5.
-```
-
-```
+``` ```
 Input: arr[] = [7, 10, 4, 3, 20, 15], k = 3
 Output: 7
 Explanation: 3rd smallest element in the given array is 7.
@@ -23,9 +21,9 @@ Explanation: 3rd smallest element in the given array is 7.
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.64 s  
 **Memory:** N/A  
-**Submitted:** 2026-10-19T10:00:49.195Z  
+**Submitted:** 2026-12-17T06:05:35.082Z  
 
 ```cpp
 class Solution {
@@ -36,6 +34,7 @@ class Solution {
         for(int i=0; i<k; i++){
             pq.push(arr[i]);
         }
+        
         for(int i=k; i<arr.size(); i++){
             if(arr[i]<pq.top()){
                 pq.pop();
