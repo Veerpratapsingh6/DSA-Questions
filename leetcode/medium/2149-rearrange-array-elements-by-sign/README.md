@@ -57,41 +57,26 @@ It is not required to do the modifications in-place.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 18 ms (beats 13.95%)  
-**Memory:** 134.2 MB (beats 28.23%)  
-**Submitted:** 2026-12-17T06:36:16.922Z  
+**Runtime:** 7 ms (beats 62.84%)  
+**Memory:** 128 MB (beats 97.67%)  
+**Submitted:** 2026-12-17T06:41:26.205Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> rearrangeArray(vector<int>& nums) {
-        queue<int>postive_num;
-        queue<int>negative_num;
+        int pos_idx=0;
+        int neg_idx=1;
+        vector<int> ans(nums.size());
         for(int i=0; i<nums.size(); i++){
             if(nums[i]>=0){
-                postive_num.push(nums[i]);
+                ans[pos_idx]=nums[i];
+                pos_idx+=2;
             }
             else{
-                negative_num.push(nums[i]);
+                ans[neg_idx]=nums[i];
+                neg_idx+=2;
             }
-        }
-        bool is_pos_chance=true;
-        int idx=0;
-        vector<int>ans(nums.size());
-        while(!postive_num.empty() || !negative_num.empty()){
-            if(is_pos_chance){
-                int val=postive_num.front();
-                postive_num.pop();
-                ans[idx]=val;
-                is_pos_chance=false;
-            }
-            else{
-                int val=negative_num.front();
-                negative_num.pop();
-                ans[idx]=val;
-                is_pos_chance=true;
-            }
-            idx++;
         }
         return ans;
     }
