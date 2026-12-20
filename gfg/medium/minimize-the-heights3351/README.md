@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given an array  **arr[]**  representing the heights of n towers and a positive integer  **k**. For each tower, perform exactly one of the following operations exactly once:
+Given an array **arr[]** representing the heights of n towers and a positive integer **k**. For each tower, perform exactly one of the following operations exactly once:
 
 - Increase its height by k, or
 - Decrease its height by k.
@@ -20,9 +20,7 @@ Input: k = 2, arr[] = [1, 5, 8, 10]
 Output: 5
 Explanation: The array can be modified as [1+k, 5-k, 8-k, 10-k] = [3, 3, 6, 8]. The difference between the largest and the smallest is 8-3 = 5.
 
-```
-
-```
+``` ```
 Input: k = 3, arr[] = [3, 9, 12, 16, 20]
 Output: 11
 Explanation: The array can be modified as [3+k, 9+k, 12-k, 16-k, 20-k] = [6, 12, 9, 13, 17]. The difference between the largest and the smallest is 17-6 = 11. 
@@ -32,26 +30,27 @@ Explanation: The array can be modified as [3+k, 9+k, 12-k, 16-k, 20-k] = [6, 12,
 ## Solution
 
 **Language:** C++  
-**Runtime:** N/A  
+**Runtime:** 0.25 s  
 **Memory:** N/A  
-**Submitted:** 2026-10-01T06:40:09.793Z  
+**Submitted:** 2026-12-20T17:03:36.832Z  
 
 ```cpp
 class Solution {
   public:
     int getMinDiff(vector<int> &arr, int k) {
         // code here
-        sort(arr.begin(),arr.end());
+        sort(arr.begin(), arr.end());
         int ans=arr[arr.size()-1]-arr[0];
-        for(int i=0; i<arr.size()-1; i++){
-            int minH=min(arr[0]+k,arr[i+1]-k);
-            int maxH=max(arr[i]+k,arr[arr.size()-1]-k);
-            
+        int minH=0;
+        int maxH=0;
+        for(int i=1; i<arr.size(); i++){
+            minH=min(arr[0]+k,arr[i]-k);
+            maxH=max(arr[i-1]+k,arr[arr.size()-1]-k);
             if(minH<0){
                 continue;
             }
             
-            ans=min(ans,maxH-minH);
+            ans=min(ans,(maxH-minH));
         }
         return ans;
     }
